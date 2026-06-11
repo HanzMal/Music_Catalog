@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: local-postgres-music-catalog
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: admin      # <- Harus masuk 2 spasi di bawah environment:
+      POSTGRES_PASSWORD: root   # <- Bukan sejajar sama db:
+      POSTGRES_DB: test
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
